@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<script>(function(){var l="vi";try{var v=localStorage.getItem("bk26:lang");if(v)l=JSON.parse(v);}catch(e){}if(l==="en"||l==="zh"){var h=document.documentElement;h.lang=l==="zh"?"zh-CN":"en";h.dataset.lang=l;document.write('<script src="i18n-'+l+'.js?v=20261130012623"><\/script>');}})();</script>
+<script>(function(){var l="vi";try{var v=localStorage.getItem("bk26:lang");if(v)l=JSON.parse(v);}catch(e){}if(l==="en"||l==="zh"){var h=document.documentElement;h.lang=l==="zh"?"zh-CN":"en";h.dataset.lang=l;document.write('<script src="i18n-'+l+'.js?v=20261130013454"><\/script>');}})();</script>
 <script>try{var t=localStorage.getItem("bk26:theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <title>Cẩm nang Bắc Kinh 23–30/11</title>
 <style>
@@ -2584,7 +2584,17 @@ const isTrSeed = x => x.type === "transfer";
     add({ id: "seed-didi-29b", day: "29", cat: "Di chuyển", who: "Chung", for: "all", desc: "DiDi tối 29/11 về khách sạn (Alipay 21:52)", amt: 35.1, cur: "CNY" });
     EXP = EXP.map(x => x.id === "seed-tr-ha-bu1" ? { ...x, amt: 457582, desc: "Hà bù vào quỹ chung khi quỹ hết (115,26 ¥)" } : x);
   }
-  store.set("seedv", 37); store.set("expenses", EXP);
+  if (v < 38) {
+    EXP = EXP.map(x => x.id === "seed-xedap-29" ? { ...x, who: "Hà", for: "Hà", desc: "Xe đạp Mỹ Đoàn của Hà (tiền riêng)" } : x.id === "seed-tr-ha-bu1" ? { ...x, amt: 657035, desc: "Hà bù vào quỹ chung khi quỹ hết (165,50 ¥)" } : x);
+    [
+      { id: "seed-mixue-29", day: "29", cat: "Ăn uống", who: "Chung", for: "all", desc: "Trà sữa Mixue tối 29/11", amt: 23, cur: "CNY" },
+      { id: "seed-711-29", day: "29", cat: "Ăn uống", who: "Chung", for: "all", desc: "7-Eleven tối 29/11", amt: 31, cur: "CNY" },
+      { id: "seed-harmay-hien-29", day: "29", cat: "Mua sắm", who: "Hà", for: "Hiền", desc: "HARMAY: phần đồ của Hiền (Hà trả hộ)", amt: 60, cur: "CNY" },
+      { id: "seed-harmay-ha-29", day: "29", cat: "Mua sắm", who: "Hà", for: "Hà", desc: "HARMAY: đồ của Hà (tiền riêng)", amt: 165.6, cur: "CNY" },
+      { id: "seed-topmo-ha-29", day: "29", cat: "Ăn uống", who: "Hà", for: "Hà", desc: "Tóp mỡ ở hutong (tiền riêng của Hà)", amt: 20, cur: "CNY" }
+    ].forEach(add);
+  }
+  store.set("seedv", 38); store.set("expenses", EXP);
 })();
 let RATE = +store.get("rate", 3970) || 3970;
 let editId = null, confirmDel = null;
@@ -3157,9 +3167,9 @@ window.addEventListener("hashchange", () => { const x = location.hash.slice(1); 
 </script>
 <script>
 /* ---------- Tự kiểm tra bản mới (chạy độc lập) ---------- */
-/* const BUILD = "20261130012623" (để bản cũ nhận ra bản mới) */
+/* const BUILD = "20261130013454" (để bản cũ nhận ra bản mới) */
 (function () {
-  var BUILD = "20261130012623";
+  var BUILD = "20261130013454";
   var lastCheck = 0, shown = false;
   function mk(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
   function showDialog(nb) {
