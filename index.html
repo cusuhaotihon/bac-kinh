@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<script>(function(){var l="vi";try{var v=localStorage.getItem("bk26:lang");if(v)l=JSON.parse(v);}catch(e){}if(l==="en"||l==="zh"){var h=document.documentElement;h.lang=l==="zh"?"zh-CN":"en";h.dataset.lang=l;document.write('<script src="i18n-'+l+'.js?v=20261201131512"><\/script>');}})();</script>
+<script>(function(){var l="vi";try{var v=localStorage.getItem("bk26:lang");if(v)l=JSON.parse(v);}catch(e){}if(l==="en"||l==="zh"){var h=document.documentElement;h.lang=l==="zh"?"zh-CN":"en";h.dataset.lang=l;document.write('<script src="i18n-'+l+'.js?v=20261201155925"><\/script>');}})();</script>
 <script>try{var t=localStorage.getItem("bk26:theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <title>Cẩm nang Bắc Kinh 23–30/11</title>
 <style>
@@ -2613,7 +2613,8 @@ const isTrSeed = x => x.type === "transfer";
   }
   if (v < 45) add({ id: "seed-anvat-sanbay-ha-30", day: "30", cat: "Ăn uống", who: "Hà", for: "Hà", desc: "Quà ăn vặt của Hà ở sân bay (tiền mặt, tiền riêng)", amt: 20, cur: "CNY" });
   if (v < 46) EXP = EXP.map(x => x.id === "seed-tr-ha" ? { ...x, amt: 19700000 } : x.id === "seed-tr-ha-bu1" ? { ...x, amt: 2814889, desc: "Hà bù vào quỹ chung khi quỹ hết (709,04 ¥)" } : x);
-  store.set("seedv", 46); store.set("expenses", EXP);
+  if (v < 47) add({ id: "seed-taxi-nb-ve", day: "30", cat: "Di chuyển", who: "Hà", for: "all", desc: "Taxi từ sân bay Nội Bài về nhà (1/12)", amt: 420000, cur: "VND" });
+  store.set("seedv", 47); store.set("expenses", EXP);
 })();
 let RATE = +store.get("rate", 3970) || 3970;
 let editId = null, confirmDel = null;
@@ -2763,7 +2764,7 @@ function renderCost() {
           el("div", { style: "font-family:var(--display);font-weight:700;font-size:17px;margin-bottom:6px;color:" + PCOL[p] }, [el("span", { text: p })]),
           row("Phần chi tiêu chung (chia 3)", vnd(R(fundShared))),
           ...(fundOwn ? [row("Đồ riêng trả bằng quỹ", vnd(R(fundOwn)))] : []),
-          ...(haShared ? [row("Khoản chung Hà trả (taxi Nội Bài, chia 3)", vnd(R(haShared)))] : []),
+          ...(haShared ? [row("Khoản chung Hà trả (taxi Nội Bài 2 chiều, chia 3)", vnd(R(haShared)))] : []),
           ...(haOwn ? [row("Đồ riêng Hà trả hộ", vnd(R(haOwn)))] : []),
           ...(selfP ? [row("Đã tự trả", "−" + vnd(R(selfP)))] : []),
           row("Trừ tiền đã góp quỹ", "−" + vnd(R(gaveP))),
@@ -3222,9 +3223,9 @@ window.addEventListener("hashchange", () => { const x = location.hash.slice(1); 
 </script>
 <script>
 /* ---------- Tự kiểm tra bản mới (chạy độc lập) ---------- */
-/* const BUILD = "20261201131512" (để bản cũ nhận ra bản mới) */
+/* const BUILD = "20261201155925" (để bản cũ nhận ra bản mới) */
 (function () {
-  var BUILD = "20261201131512";
+  var BUILD = "20261201155925";
   var lastCheck = 0, shown = false;
   function mk(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
   function showDialog(nb) {
