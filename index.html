@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<script>(function(){var l="vi";try{var v=localStorage.getItem("bk26:lang");if(v)l=JSON.parse(v);}catch(e){}if(l==="en"||l==="zh"){var h=document.documentElement;h.lang=l==="zh"?"zh-CN":"en";h.dataset.lang=l;document.write('<script src="i18n-'+l+'.js?v=20261130014141"><\/script>');}})();</script>
+<script>(function(){var l="vi";try{var v=localStorage.getItem("bk26:lang");if(v)l=JSON.parse(v);}catch(e){}if(l==="en"||l==="zh"){var h=document.documentElement;h.lang=l==="zh"?"zh-CN":"en";h.dataset.lang=l;document.write('<script src="i18n-'+l+'.js?v=20261201124121"><\/script>');}})();</script>
 <script>try{var t=localStorage.getItem("bk26:theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <title>Cẩm nang Bắc Kinh 23–30/11</title>
 <style>
@@ -2599,7 +2599,16 @@ const isTrSeed = x => x.type === "transfer";
     EXP = EXP.map(x => x.id === "seed-tr-ha-bu1" ? { ...x, amt: 741993, desc: "Hà bù vào quỹ chung khi quỹ hết (186,90 ¥)" } : x);
   }
   if (v < 40) EXP = EXP.map(x => x.id === "seed-didi-29c" ? { ...x, desc: "DiDi chuyến cuối 29/11 về khách sạn (Alipay trừ lúc 01:37 ngày 30/11)" } : x.id === "seed-didi-29b" ? { ...x, desc: "DiDi 29/11 (Alipay trừ lúc 21:52)" } : x.id === "seed-didi-29" ? { ...x, desc: "DiDi 29/11 (3 chuyến, WeChat Pay): 30,60 + 32,60 + 49,20" } : x);
-  store.set("seedv", 40); store.set("expenses", EXP);
+  if (v < 41) {
+    [
+      { id: "seed-taxi-pkx-30", day: "30", cat: "Di chuyển", who: "Chung", for: "all", desc: "Xe ra sân bay Đại Hưng", amt: 380, cur: "CNY" },
+      { id: "seed-nuoc-pkx-30", day: "30", cat: "Ăn uống", who: "Chung", for: "all", desc: "Nước ở sân bay Đại Hưng", amt: 14, cur: "CNY" },
+      { id: "seed-banh-hien-30", day: "30", cat: "Ăn uống", who: "Hà", for: "Hiền", desc: "Bánh của Hiền ở sân bay (Hà trả hộ)", amt: 15, cur: "CNY" },
+      { id: "seed-sanbay-ha-30", day: "30", cat: "Mua sắm", who: "Hà", for: "Hà", desc: "Đồ của Hà ở sân bay (tiền riêng)", amt: 21.2, cur: "CNY" }
+    ].forEach(add);
+    EXP = EXP.map(x => x.id === "seed-tr-ha-bu1" ? { ...x, amt: 2306173, desc: "Hà bù vào quỹ chung khi quỹ hết (580,90 ¥)" } : x);
+  }
+  store.set("seedv", 41); store.set("expenses", EXP);
 })();
 let RATE = +store.get("rate", 3970) || 3970;
 let editId = null, confirmDel = null;
@@ -3172,9 +3181,9 @@ window.addEventListener("hashchange", () => { const x = location.hash.slice(1); 
 </script>
 <script>
 /* ---------- Tự kiểm tra bản mới (chạy độc lập) ---------- */
-/* const BUILD = "20261130014141" (để bản cũ nhận ra bản mới) */
+/* const BUILD = "20261201124121" (để bản cũ nhận ra bản mới) */
 (function () {
-  var BUILD = "20261130014141";
+  var BUILD = "20261201124121";
   var lastCheck = 0, shown = false;
   function mk(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
   function showDialog(nb) {
