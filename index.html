@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<script>(function(){var l="vi";try{var v=localStorage.getItem("bk26:lang");if(v)l=JSON.parse(v);}catch(e){}if(l==="en"||l==="zh"){var h=document.documentElement;h.lang=l==="zh"?"zh-CN":"en";h.dataset.lang=l;document.write('<script src="i18n-'+l+'.js?v=20261201155925"><\/script>');}})();</script>
+<script>(function(){var l="vi";try{var v=localStorage.getItem("bk26:lang");if(v)l=JSON.parse(v);}catch(e){}if(l==="en"||l==="zh"){var h=document.documentElement;h.lang=l==="zh"?"zh-CN":"en";h.dataset.lang=l;document.write('<script src="i18n-'+l+'.js?v=20261201191954"><\/script>');}})();</script>
 <script>try{var t=localStorage.getItem("bk26:theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <title>Cẩm nang Bắc Kinh 23–30/11</title>
 <style>
@@ -2776,6 +2776,19 @@ function renderCost() {
       return el("div", { class: "panel", style: "grid-column:1 / -1;border:2px solid var(--accent)" }, [el("p", { class: "k", text: "🧾 Chốt sổ: Hiền và Thanh gửi Hà" }),
         el("div", { class: "people" }, cards),
         el("div", { class: "small", style: "margin-top:8px", text: "Tính theo tỉ giá đang đặt ở mục Tỉ giá. Hà đã bù tiền riêng khi quỹ chung hết, nên phần đó nằm trong tiền chi tiêu." })]);
+    })(),
+    (() => {
+      /* Tổng chi phí mỗi người sau chuyến đi = phần đã tiêu (đồ riêng + 1/3 khoản chung) */
+      const PCOL = { "Hà": "#d6578f", "Hiền": "#3b8fd6", "Thanh": "#2f9e68" };
+      const all = PEOPLE.reduce((t, p) => t + Math.round(used[p]), 0);
+      const cards = PEOPLE.map(p => el("div", { style: "border:1px solid var(--line);border-top:5px solid " + PCOL[p] + ";border-radius:12px;padding:10px 12px;background:color-mix(in srgb, " + PCOL[p] + " 7%, var(--surface))" }, [
+        el("div", { style: "font-family:var(--display);font-weight:700;font-size:17px;color:" + PCOL[p] }, [el("span", { text: p })]),
+        el("div", { class: "big", style: "font-variant-numeric:tabular-nums", text: vnd(used[p]) }),
+        el("div", { class: "small", text: "≈ " + cny(used[p] / RATE) })]));
+      return el("div", { class: "panel", style: "grid-column:1 / -1" }, [el("p", { class: "k", text: "🧮 Tổng chi phí mỗi người sau chuyến đi" }),
+        el("div", { class: "people" }, cards),
+        el("div", { style: "display:flex;justify-content:space-between;gap:10px;margin-top:10px;padding-top:8px;border-top:2px solid var(--line);font-weight:800;font-size:17px" }, [el("span", { text: "Tổng cả 3 người" }), el("span", { style: "font-variant-numeric:tabular-nums", text: vnd(all) })]),
+        el("div", { class: "small", style: "margin-top:8px", text: "Mỗi người: vé máy bay, đồ riêng và 1/3 các khoản chung (khách sạn, vé, ăn uống, đi lại, hành lý)." })]);
     })()
   );
   const bars = $("#catBars"); bars.textContent = "";
@@ -3223,9 +3236,9 @@ window.addEventListener("hashchange", () => { const x = location.hash.slice(1); 
 </script>
 <script>
 /* ---------- Tự kiểm tra bản mới (chạy độc lập) ---------- */
-/* const BUILD = "20261201155925" (để bản cũ nhận ra bản mới) */
+/* const BUILD = "20261201191954" (để bản cũ nhận ra bản mới) */
 (function () {
-  var BUILD = "20261201155925";
+  var BUILD = "20261201191954";
   var lastCheck = 0, shown = false;
   function mk(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
   function showDialog(nb) {
